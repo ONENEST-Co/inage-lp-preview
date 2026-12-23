@@ -1,0 +1,226 @@
+/* 稲毛海岸アクティブ整骨院 LP 共通デザイン（オレンジ＝ロゴ、紺＝ウェア、壁の色＝院内） */
+:root{
+  --orange:#ec8833; --cta:#cf4d06; --cta-d:#a83c02; --navy:#1b2a49; --ink:#2a2f3a; --sub:#5c6270;
+  --wall:#fbdcc0; --wall-l:#fff4ea; --line-c:#06c755; --rule:#f0d3b8;
+  --head:"Zen Kaku Gothic New","Hiragino Sans",sans-serif; --num:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--head);font-weight:500;color:var(--ink);background:#fff;line-height:1.8;font-size:16px;font-feature-settings:"palt";padding-bottom:76px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+ul,ol{list-style:none}
+a:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--navy);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:72px 0}
+.sec.tint{background:var(--wall-l)}
+h1,h2,h3{color:var(--navy);line-height:1.4;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+p,li,td{text-wrap:pretty}
+h2{font-size:clamp(23px,6.6vw,26px);margin-bottom:22px}
+h2 em,h1 em{font-style:normal;color:var(--cta)}
+.nb{display:inline-block}
+.lead{max-width:38em;margin-bottom:28px}
+
+/* ヘッダー */
+.hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.hd img{width:168px}
+.hd a.go{background:var(--cta);color:#fff;text-decoration:none;font-weight:900;font-size:14px;padding:9px 14px;border-radius:6px;white-space:nowrap}
+
+/* ファーストビュー：壁の色から写真へつなげる */
+.fv{background:linear-gradient(#fde9d6,var(--wall) 42%,#f3c39b)}
+.fv-copy{padding-top:16px}
+.fv-where{font-size:14px;font-weight:700;color:var(--navy)}
+.fv h1{font-size:clamp(30px,9.4vw,40px);line-height:1.32;margin:4px 0 8px;white-space:nowrap;letter-spacing:.01em}
+.fv-sub{font-weight:700;font-size:15.5px;line-height:1.7;color:var(--navy)}
+.fv-photo{position:relative;margin-top:-6px}
+.fv-photo img{width:100%;aspect-ratio:39/22;object-fit:cover;object-position:var(--mp);-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+.offer{background:var(--navy);color:#fff}
+.offer .wrap{padding-top:16px;padding-bottom:22px}
+.offer-t{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.offer-l{font-size:clamp(12.5px,3.6vw,14px);white-space:nowrap;font-weight:700;line-height:1.6}
+.offer-l b{display:block;font-size:17px;font-weight:900}
+.offer-p{font-family:var(--num);font-weight:700;font-size:64px;line-height:.86;color:#ffb36b;white-space:nowrap}
+.offer-p small{font-family:var(--head);font-size:15px;font-weight:900;color:#fff;margin-left:3px}
+
+/* ボタン */
+.btns{display:grid;gap:10px;max-width:560px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:10px 16px;border-radius:8px;text-decoration:none;color:#fff;font-weight:900;font-size:17.5px;line-height:1.35;text-align:center}
+.btn-web{background:var(--cta)}
+.btn-web:hover{background:var(--cta-d)}
+.btn-tel{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn-line{background:var(--line-c)}
+.btn svg{width:24px;height:24px;flex:none}
+.btn-note{font-size:14px;margin-top:10px;color:var(--sub)}
+.offer .btn-note{color:#ced6e6}
+.cta{background:var(--wall);padding:44px 0}
+.cta p.t{font-size:20px;font-weight:900;color:var(--navy);line-height:1.55;margin-bottom:16px}
+.cta p.t em{font-style:normal;color:var(--cta)}
+
+/* お悩みチェック */
+.checks{display:grid;gap:10px}
+.checks label{display:flex;gap:14px;align-items:center;border:2px solid var(--rule);border-radius:10px;padding:14px 16px;font-weight:700;cursor:pointer;background:#fff;line-height:1.55}
+.checks input{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--orange);border-radius:6px;background:#fff;display:grid;place-items:center}
+.checks input:checked{background:var(--cta);border-color:var(--cta)}
+.checks input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.checks label:has(input:checked){border-color:var(--cta);background:var(--wall-l)}
+#check-msg{margin-top:18px;font-weight:700;color:var(--navy);border-left:5px solid var(--orange);padding:4px 0 4px 14px}
+
+/* 総合TOP：症状を選ぶ */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick a{display:block;height:100%;text-decoration:none;border:2px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+.pick a:hover{border-color:var(--cta)}
+.pick img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.pick span{display:block;padding:10px 12px 13px;font-size:14px;line-height:1.55}
+.pick b{display:block;font-size:17px;font-weight:900;color:var(--navy);word-break:keep-all}
+@media(max-width:899px){
+  .pick li:last-child{grid-column:1/-1}
+  .pick li:last-child a{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+}
+
+/* くり返す理由 */
+.loop{max-width:480px;margin:6px auto 26px}
+.loop svg{width:100%;height:auto;display:block}
+.parts{display:grid;gap:14px;margin-top:10px}
+.parts li{border-top:2px solid var(--orange);padding-top:12px}
+.parts h3{font-size:18px;margin-bottom:2px}
+
+/* 3段階 */
+.stage{display:grid;gap:14px;margin-bottom:40px}
+.stage:last-child{margin-bottom:0}
+.stage img{border-radius:10px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.stage h3{font-size:23px;display:flex;align-items:baseline;gap:12px}
+.stage h3 i{font-family:var(--num);font-style:italic;font-size:44px;line-height:1;color:var(--orange)}
+.price-note{font-size:14px;color:var(--sub);margin-top:6px}
+
+/* 理由 */
+.gym{margin-bottom:26px}
+.gym img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:16px}
+.gym h3{font-size:22px;margin-bottom:6px}
+.facts{display:grid}
+.facts li{border-top:1px solid var(--rule);padding:16px 0}
+.facts li:last-child{border-bottom:1px solid var(--rule)}
+.facts h3{font-size:18px;margin-bottom:2px}
+
+/* 院長 */
+.boss{background:var(--navy);color:#e7ecf6}
+.boss h2{color:#fff}
+.boss-photo{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;border-radius:10px;margin-bottom:20px}
+.boss .name{font-size:24px;font-weight:900;color:#fff;line-height:1.4}
+.boss .role{font-size:14px;color:#ffc58f;font-weight:700}
+.lic{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.lic li{border:1px solid #ffb36b;color:#ffc58f;border-radius:6px;padding:3px 11px;font-size:14px;font-weight:700}
+.years{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.years b{font-family:var(--num);font-size:60px;line-height:1;color:#ffb36b;white-space:nowrap}
+.years b small{font-family:var(--head);font-size:18px}
+.years span{font-size:15px;line-height:1.65}
+.boss p+p{margin-top:14px}
+.team{margin-top:34px}
+.team img{border-radius:10px;width:100%}
+.team p{font-size:15px;margin-top:12px}
+
+/* 料金 */
+.fee{border:3px solid var(--orange);border-radius:14px;padding:24px 20px 26px;background:#fff}
+.fee .was{font-weight:700;color:var(--sub);font-size:15px;line-height:1.6}
+.fee .now{display:flex;align-items:baseline;gap:8px;color:var(--cta);font-weight:900;margin:2px 0 14px}
+.fee .now span{font-size:16px;white-space:nowrap}
+.fee .now b{font-family:var(--num);font-size:clamp(66px,19vw,82px);line-height:1}
+.fee .legs{font-weight:700;color:var(--navy);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:9px 0;margin-bottom:16px}
+.fee .legs b{font-family:var(--num);font-size:34px;line-height:1;color:var(--cta)}
+.fee .legs small{font-size:14px;color:var(--sub);margin-left:10px}
+.fee .inc{display:grid;gap:8px;margin-bottom:20px}
+.fee .inc li{padding-left:26px;position:relative;font-weight:700}
+.fee .inc li::before{content:"";position:absolute;left:5px;top:.42em;width:7px;height:12px;border:solid var(--cta);border-width:0 3px 3px 0;transform:rotate(45deg)}
+table{width:100%;border-collapse:collapse}
+.after{margin-top:32px}
+.after h3{font-size:18px;margin-bottom:8px}
+.after .h-train{margin-top:34px}
+.after th,.after td{padding:13px 0;border-top:1px solid var(--rule);text-align:left;font-weight:700;vertical-align:top;line-height:1.6}
+.after tr:last-child>*{border-bottom:1px solid var(--rule)}
+.after td{text-align:right;white-space:nowrap;padding-left:12px}
+.after th small{display:block;font-size:14px;font-weight:500;color:var(--sub)}
+
+/* 流れ */
+.flow li{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--rule);align-items:start}
+.flow img{width:112px;height:92px;object-fit:cover;border-radius:8px}
+.flow h3{font-size:18px}
+.flow h3 span{font-family:var(--num);color:var(--cta);font-size:22px;margin-right:8px}
+.flow p{font-size:15px;line-height:1.7}
+
+/* 正直に */
+.honest li{padding:16px 0;border-top:1px solid var(--rule)}
+.honest li:last-child{border-bottom:1px solid var(--rule)}
+.honest h3{font-size:18px;margin-bottom:3px}
+
+/* FAQ */
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:900;color:var(--navy);padding:17px 34px 17px 0;position:relative;list-style:none;line-height:1.55}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:24px;width:10px;height:10px;border:solid var(--cta);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(-135deg);top:29px}
+details p{padding:0 0 18px}
+
+/* 症状 */
+.syms{display:flex;flex-wrap:wrap;gap:10px}
+.syms>*{border:2px solid var(--orange);border-radius:8px;padding:9px 15px;font-weight:700;text-decoration:none;color:var(--navy);background:#fff}
+.syms .cur{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* アクセス */
+.doors{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-bottom:10px}
+.doors img{width:100%;height:200px;object-fit:cover;border-radius:8px}
+.info th,.info td{padding:13px 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top;font-size:15px}
+.info th{width:5.6em;color:var(--navy);font-weight:900}
+.map{margin-top:18px;border-radius:10px;overflow:hidden}
+.map iframe{display:block;width:100%;height:280px;border:0}
+
+.last{background:var(--wall)}
+.last img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:22px}
+.last .btn-note{color:var(--ink)}
+.ft{background:var(--navy);color:#ced6e6;font-size:14px;padding:26px 0}
+
+/* 画面下の固定ボタン */
+.bar{position:fixed;inset:auto 0 0;z-index:30;background:#fff;border-top:1px solid var(--rule);display:grid;grid-template-columns:64px 1fr 1.25fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:8px;color:#fff;text-decoration:none;font-weight:900;font-size:15px;line-height:1.25;text-align:center}
+.bar .tel{background:#fff;color:var(--navy);border:2px solid var(--navy);font-size:13px}
+.bar .li{background:var(--line-c)}
+.bar .we{background:var(--cta)}
+
+@media(min-width:900px){
+  body{font-size:17px;padding-bottom:0}
+  .bar{display:none}
+  .sec{padding:104px 0}
+  h2{font-size:36px;margin-bottom:30px}
+  .hd .wrap{height:76px}.hd img{width:230px}.hd a.go{font-size:16px;padding:12px 22px}
+  .fv{position:relative;background:#f6cba6;overflow:hidden}
+  .fv-photo{position:absolute;inset:0 0 0 0;margin:0}
+  .fv-photo img{width:calc(100% - var(--dl,36%));margin-left:var(--dl,36%);height:100%;max-width:none;aspect-ratio:auto;object-position:var(--dp);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--dm,34%));mask-image:linear-gradient(90deg,transparent,#000 var(--dm,34%))}
+  .fv-copy{position:relative;z-index:1;padding-top:84px;padding-bottom:210px}
+  .fv h1{font-size:56px;margin:8px 0 16px}
+  .fv-where,.fv-sub{font-size:19px}
+  .offer .wrap{display:grid;grid-template-columns:auto 1fr;gap:20px 56px;align-items:center;padding-top:28px;padding-bottom:28px}
+  .offer-t{gap:34px;margin:0}.offer-l b{font-size:22px}.offer-p{font-size:92px}
+  .btns{grid-template-columns:1fr 1fr;max-width:640px}
+  .checks{grid-template-columns:1fr 1fr;gap:14px}
+  .pick{grid-template-columns:repeat(3,1fr);gap:22px}.pick b{font-size:20px}.pick span{font-size:15px;padding:14px 18px 18px}
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .loop{margin:0}
+  .stage{grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:56px}
+  .stage:nth-child(even) img{order:2}
+  .stage h3{font-size:30px}
+  .parts{grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+  .gym{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center;margin-bottom:44px}
+  .gym img{margin:0}.gym h3{font-size:28px}
+  .facts{grid-template-columns:1fr 1fr;column-gap:48px}
+  .facts li:nth-last-child(2){border-bottom:1px solid var(--rule)}
+  .boss-g{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+  .boss-photo{aspect-ratio:4/5}
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .fee-g,.acc-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .fee{padding:34px}.fee .btns{grid-template-columns:1fr}.after{margin:0}
+  .narrow{max-width:780px}
+  .last .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .btns:has(.btn-tel){grid-template-columns:1fr}.offer .btns:has(.btn-tel){grid-template-columns:repeat(3,1fr);max-width:none}.offer .btns:has(.btn-tel) .btn{font-size:15px;padding:10px 4px}.offer .btns:has(.btn-tel) svg{display:none}
+  .last img{margin:0}.last .btns{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
