@@ -18,3 +18,25 @@
     });
   });
 })();
+
+/* アスチャレ：ピラミッドの切り替え。見えたら一度だけ、逆三角形から正しい形へ動かす */
+(function () {
+  var box = document.querySelector('.stagebox');
+  if (!box) return;
+  var touched = false;
+  function show(state) {
+    box.setAttribute('data-state', state);
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.to === state)); });
+    document.querySelectorAll('.say [data-for]').forEach(function (e) { e.hidden = e.dataset.for !== state; });
+  }
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { touched = true; show(b.dataset.to); });
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (en) {
+    if (!en[0].isIntersecting) return;
+    io.disconnect();
+    setTimeout(function () { if (!touched) show('good'); }, 3200);
+  }, { threshold: 0.7 });
+  io.observe(box);
+})();
