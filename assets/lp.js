@@ -40,3 +40,23 @@
   }, { threshold: 0.7 });
   io.observe(box);
 })();
+
+/* 予約リンクの目印（utm）を、広告から来た人のものに差し替える。
+   HTMLには「LPの、どのページから」（utm_source=lp / utm_campaign=ページ名）が入っている。
+   広告のURLに付いた値があればそちらを優先し、別のページへ移っても同じタブの間は引き継ぐ */
+(function () {
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+  var here = new URLSearchParams(location.search), src = {};
+  KEYS.forEach(function (k) { if (here.get(k)) src[k] = here.get(k); });
+  if (src.fbclid && !src.utm_source) src.utm_source = 'meta';
+  try {
+    if (Object.keys(src).length) sessionStorage.setItem('lp_src', JSON.stringify(src));
+    else src = JSON.parse(sessionStorage.getItem('lp_src')) || {};
+  } catch (e) { /* 保存できない設定でも、予約リンクはそのまま使える */ }
+  if (src.utm_source) document.querySelectorAll('a[data-cta="web"]').forEach(function (a) {
+    var u = new URL(a.href);
+    if (!src.utm_medium) u.searchParams.delete('utm_medium');
+    KEYS.forEach(function (k) { if (src[k]) u.searchParams.set(k, src[k]); });
+    a.href = u.href;
+  });
+})();

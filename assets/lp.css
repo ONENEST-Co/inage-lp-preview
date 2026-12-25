@@ -92,6 +92,7 @@ h2 em,h1 em{font-style:normal;color:var(--cta)}
 .stage h3{font-size:23px;display:flex;align-items:baseline;gap:12px}
 .stage h3 i{font-family:var(--num);font-style:italic;font-size:44px;line-height:1;color:var(--orange)}
 .price-note{font-size:14px;color:var(--sub);margin-top:6px}
+.price-note+div{margin-top:14px}
 
 /* 理由 */
 .gym{margin-bottom:26px}
