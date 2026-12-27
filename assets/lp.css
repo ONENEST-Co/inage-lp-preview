@@ -234,3 +234,13 @@ details p{padding:0 0 18px}
   .last img{margin:0}.last .btns{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 予約ボタンのあと、片足・両足を選ぶ画面 */
+.course-dlg{margin:auto;width:min(92vw,400px);border:0;border-radius:14px;padding:26px 20px 18px;color:var(--ink);text-align:center}
+.course-dlg::backdrop{background:rgba(27,42,73,.6)}
+.course-dlg h2{font-size:20px;margin-bottom:16px}
+.course-dlg a{display:flex;align-items:center;justify-content:space-between;background:var(--cta);color:#fff;text-decoration:none;border-radius:8px;padding:14px 18px;margin-bottom:12px}
+.course-dlg a:hover{background:var(--cta-d)}
+.course-dlg a b{font-size:21px;font-weight:900}.course-dlg a span{font-size:15px;font-weight:700}
+.course-dlg p{font-size:14px;color:var(--sub);margin-bottom:10px}
+.course-dlg button{font:inherit;font-weight:700;color:var(--navy);background:none;border:0;padding:10px 24px;cursor:pointer;text-decoration:underline}

@@ -5,6 +5,7 @@
     var a = e.target.closest('[data-cta]');
     if (!a || typeof fbq !== 'function') return;
     var cta = a.getAttribute('data-cta');
+    if (cta === 'pick') return; // 選ぶ画面を開くだけ。片足・両足を選んだときに数える
     fbq('track', cta === 'tel' ? 'Contact' : 'Lead', { content_name: cta, content_category: a.getAttribute('data-pos') || '' });
   });
   // お悩みチェック：1つでも選ぶと、下のひとことを出す
@@ -53,10 +54,24 @@
     if (Object.keys(src).length) sessionStorage.setItem('lp_src', JSON.stringify(src));
     else src = JSON.parse(sessionStorage.getItem('lp_src')) || {};
   } catch (e) { /* 保存できない設定でも、予約リンクはそのまま使える */ }
-  if (src.utm_source) document.querySelectorAll('a[data-cta="web"]').forEach(function (a) {
+  if (src.utm_source) document.querySelectorAll('a[data-cta="web"],a[data-cta="pick"]').forEach(function (a) {
     var u = new URL(a.href);
     if (!src.utm_medium) u.searchParams.delete('utm_medium');
     KEYS.forEach(function (k) { if (src[k]) u.searchParams.set(k, src[k]); });
     a.href = u.href;
   });
+})();
+
+/* 予約ボタンを押したら、コース（片足・両足）を選ぶ画面を出す。出せない環境では、リンク先の予約ページで選んでもらう */
+(function () {
+  var dlg = document.getElementById('course-dlg');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  document.querySelectorAll('a[data-cta="pick"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      dlg.querySelectorAll('a').forEach(function (l) { l.setAttribute('data-pos', a.getAttribute('data-pos') || ''); });
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('a,button')) dlg.close(); });
 })();
